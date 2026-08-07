@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ANICADE — Anime</title>
+<meta name="description" content="ANICADE — your anime world. Discover, share, and stay updated on the latest anime drops."/>
+<link rel="icon" href="https://i.imgur.com/qgZhkhV.jpeg"/>
+
+<!-- Open Graph (defaults, rewritten by JS once the anime is fetched) -->
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="ANICADE"/>
+<meta property="og:title" content="ANICADE — Anime Wrld Wars"/>
+<meta property="og:description" content="Discover, share, and stay updated on the latest anime drops on ANICADE."/>
+<meta property="og:image" content="https://i.imgur.com/qgZhkhV.jpeg"/>
+<meta property="og:url" content="https://tresforwrld.github.io/-Anime-Wrld-Wars-ANICADE/"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="ANICADE — Anime Wrld Wars"/>
+<meta name="twitter:description" content="Discover, share, and stay updated on the latest anime drops on ANICADE."/>
+<meta name="twitter:image" content="https://i.imgur.com/qgZhkhV.jpeg"/>
+
+<style>
+  :root{ --bg:#0a0a0f; --acc:#ff2e63; --acc2:#08d9d6; --txt:#eaeaea; --mut:#8a8a9a; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .card{
+    max-width:560px; width:100%; display:flex; gap:20px;
+    background:linear-gradient(145deg,#13131c,#0d0d14);
+    border:1px solid #222; border-radius:18px; overflow:hidden;
+    box-shadow:0 18px 50px rgba(0,0,0,.6);
+  }
+  .card img{ width:200px; height:280px; object-fit:cover; flex-shrink:0; background:#1a1a24; }
+  .card .info{ padding:22px 24px; display:flex; flex-direction:column; gap:10px; }
+  .badge{ font-size:11px; letter-spacing:2px; color:var(--acc2); text-transform:uppercase; font-weight:700; }
+  .card h1{ font-size:22px; line-height:1.25; }
+  .meta{ display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--mut); }
+  .meta b{ color:var(--txt); }
+  .score{ color:#ffd23f; font-weight:700; }
+  .desc{ font-size:14px; line-height:1.55; color:#c7c7d1; display:-webkit-box;
+         -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden; }
+  .cta{ margin-top:auto; }
+  .cta a{
+    display:inline-block; text-decoration:none; color:#fff; background:var(--acc);
+    padding:11px 22px; border-radius:10px; font-weight:700; font-size:14px;
+    letter-spacing:.5px;
+  }
+  .cta a:hover{ filter:brightness(1.1); }
+  .load{ padding:60px 20px; color:var(--mut); text-align:center; }
+  .load .spin{ width:34px;height:34px;border:3px solid #333;border-top-color:var(--acc);
+    border-radius:50%; animation:sp 1s linear infinite; margin:0 auto 14px; }
+  @keyframes sp{ to{ transform:rotate(360deg);} }
+  .fallback{ font-size:13px; color:var(--mut); text-align:center; margin-top:18px; }
+  .fallback a{ color:var(--acc2); }
+</style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div id="card" class="load">
+  <div class="spin"></div>
+  Loading anime…
+</div>
+<noscript>
+  <div class="fallback">
+    JavaScript is required to preview this anime.
+    <br/><a href="index.html">Open ANICADE</a>
+  </div>
+</noscript>
+
+<script>
+/* share.html — a lightweight, crawler-friendly anime preview page.
+   It reads ?anime=ID, fetches the AniList media, fills the OG/Twitter meta
+   tags + visible card, then meta-refreshes to index.html?anime=ID so the
+   user lands inside the detail overlay on the main site. */
+
+(function(){
+  function setMeta(attr, val, content){
+    var el = document.querySelector('meta[' + attr + '="' + val + '"]');
+    if(!el){
+      el = document.createElement('meta');
+      el.setAttribute(attr, val);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', content);
+  }
+  function b64UrlDecode(s){
+    s = s.replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length % 4) s += '=';
+    return decodeURIComponent(escape(atob(s)));
+  }
+  function homePath(){
+    return location.origin + location.pathname.replace(/[^\/]*$/, '') + 'index.html';
+  }
+  function redirect(target){
+    // Give crawlers a moment to read the rewritten meta tags, then send the
+    // real user to the main site where the detail overlay opens.
+    setTimeout(function(){ location.replace(target); }, 1200);
+  }
+
+  var params = new URLSearchParams(location.search);
+  var animeId = params.get('anime');
+  var newsParam = params.get('news');
+
+  /* ---- News deep link: payload is self-contained ---- */
+  if(newsParam && !animeId){
+    try{
+      var p = JSON.parse(b64UrlDecode(newsParam));
+      var img = p.i || 'https://i.imgur.com/qgZhkhV.jpeg';
+      var title = (p.t || 'Anime Update') + ' — ANICADE';
+      var desc = (p.d || 'Latest anime news & updates on ANICADE.').slice(0,300);
+      setMeta('property','og:title', title);
+      setMeta('property','og:description', desc);
+      setMeta('property','og:image', img);
+      setMeta('property','og:url', location.href);
+      setMeta('name','twitter:title', title);
+      setMeta('name','twitter:description', desc);
+      setMeta('name','twitter:image', img);
+      document.title = title;
+
+      var card = document.getElementById('card');
+      card.className = 'card';
+      card.innerHTML =
+        '<img src="' + img + '" alt="' + (p.t||'').replace(/"/g,'') + '" onerror="this.src=\'https://i.imgur.com/qgZhkhV.jpeg\'"/>' +
+        '<div class="info">' +
+          '<div class="badge">' + (p.s || 'ANICADE') + (p.e ? ' • EP ' + p.e : '') + '</div>' +
+          '<h1>' + (p.t || 'Anime Update') + '</h1>' +
+          (p.dt ? '<div class="meta"><b>' + p.dt + '</b></div>' : '') +
+          '<div class="desc">' + (p.d || '') + '</div>' +
+          '<div class="cta"><a href="' + homePath() + '?news=' + encodeURIComponent(newsParam) + '">Open on ANICADE</a></div>' +
+        '</div>';
+      redirect(homePath() + '?news=' + encodeURIComponent(newsParam));
+    }catch(e){
+      redirect(homePath());
+    }
+    return;
+  }
+
+  /* ---- Anime deep link: fetch from AniList ---- */
+  if(!animeId){ redirect(homePath()); return; }
+
+  var query = 'query($id:Int){ Media(id:$id,type:ANIME){ id title{romaji english native} description coverImage{extraLarge large} averageScore genres format episodes status startDate{year} } }';
+
+  fetch('https://graphql.anilist.co', {
+    method:'POST',
+    headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+    body: JSON.stringify({ query:query, variables:{ id: parseInt(animeId,10) } })
+  })
+  .then(function(r){ if(r.status===429){ throw new Error('rate'); } return r.json(); })
+  .then(function(res){
+    var m = res && res.data && res.data.Media;
+    if(!m){ throw new Error('no media'); }
+    var title = (m.title.english || m.title.romaji || m.title.native || 'Anime') + ' — ANICADE';
+    var img = m.coverImage.extraLarge || m.coverImage.large || 'https://i.imgur.com/qgZhkhV.jpeg';
+    var desc = ((m.description||'').replace(/<[^>]+>/g,'').trim() || 'Discover this anime on ANICADE.').slice(0,300);
+    if(m.averageScore) desc += ' ★ ' + m.averageScore + '/100';
+
+    setMeta('property','og:title', title);
+    setMeta('property','og:description', desc);
+    setMeta('property','og:image', img);
+    setMeta('property','og:url', location.href);
+    setMeta('name','twitter:title', title);
+    setMeta('name','twitter:description', desc);
+    setMeta('name','twitter:image', img);
+    document.title = title;
+
+    var card = document.getElementById('card');
+    card.className = 'card';
+    var metaBits = [];
+    if(m.format) metaBits.push('<b>' + m.format + '</b>');
+    if(m.episodes) metaBits.push('<b>' + m.episodes + '</b> eps');
+    if(m.startDate && m.startDate.year) metaBits.push('<b>' + m.startDate.year + '</b>');
+    if(m.genres && m.genres.length) metaBits.push(m.genres.slice(0,3).join(' • '));
+
+    card.innerHTML =
+      '<img src="' + img + '" alt="' + (m.title.romaji||'').replace(/"/g,'') + '" onerror="this.src=\'https://i.imgur.com/qgZhkhV.jpeg\'"/>' +
+      '<div class="info">' +
+        '<div class="badge">ANICADE</div>' +
+        '<h1>' + (m.title.english || m.title.romaji || m.title.native || 'Anime') + '</h1>' +
+        (m.averageScore ? '<div class="meta"><span class="score">★ ' + m.averageScore + '/100</span></div>' : '') +
+        (metaBits.length ? '<div class="meta">' + metaBits.join(' &nbsp;|&nbsp; ') + '</div>' : '') +
+        '<div class="desc">' + (m.description||'').replace(/<[^>]+>/g,'').trim() + '</div>' +
+        '<div class="cta"><a href="' + homePath() + '?anime=' + encodeURIComponent(animeId) + '">Open on ANICADE</a></div>' +
+      '</div>';
+    redirect(homePath() + '?anime=' + encodeURIComponent(animeId));
+  })
+  .catch(function(err){
+    // On any failure (rate limit / not found), still render a generic card
+    // and redirect to the main site so the user isn't stuck.
+    setMeta('property','og:title', 'ANICADE — Anime Wrld Wars');
+    setMeta('property','og:description', 'Discover, share, and stay updated on the latest anime drops on ANICADE.');
+    setMeta('property','og:image', 'https://i.imgur.com/qgZhkhV.jpeg');
+    setMeta('name','twitter:title', 'ANICADE — Anime Wrld Wars');
+    setMeta('name','twitter:description', 'Discover, share, and stay updated on the latest anime drops on ANICADE.');
+    setMeta('name','twitter:image', 'https://i.imgur.com/qgZhkhV.jpeg');
+    document.title = 'ANICADE — Anime Wrld Wars';
+    var card = document.getElementById('card');
+    card.className = 'load';
+    card.innerHTML = '<div class="fallback">Loading… redirecting to ANICADE.<br/><a href="' + homePath() + '?anime=' + encodeURIComponent(animeId) + '">Open now</a></div>';
+    redirect(homePath() + '?anime=' + encodeURIComponent(animeId));
+  });
+})();
+</script>
+</body>
+</html>
