@@ -298,6 +298,50 @@
     .install-dismiss{background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;padding:10px;cursor:pointer;transition:all .2s;border-radius:2px;text-align:center}
     .install-dismiss:hover{border-color:var(--neon);color:var(--neon)}
 
+    /* SEARCH BAR + RECOMMENDATION POPUP */
+    .anicade-search{display:flex;gap:10px;align-items:center;margin:0 0 22px;position:relative;max-width:640px}
+    .anicade-search-input{flex:1;background:var(--panel);border:1px solid var(--border);color:var(--paper);font-family:'Rajdhani',sans-serif;font-size:15px;padding:12px 16px 12px 40px;outline:none;transition:all .2s;border-radius:2px}
+    .anicade-search-input:focus{border-color:var(--neon);box-shadow:0 0 0 2px rgba(0,212,255,.12)}
+    .anicade-search-input::placeholder{color:var(--muted)}
+    .anicade-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+    .anicade-search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:6px;display:none}
+    .anicade-search-clear.show{display:block}
+    .anicade-search-clear:hover{color:var(--neon)}
+    .anicade-search-btn{background:var(--neon);border:none;color:var(--ink);width:46px;flex-shrink:0;font-size:15px;cursor:pointer;transition:background .2s;border-radius:2px}
+    .anicade-search-btn:hover{background:#33ddff}
+    .search-results{margin-top:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+    .search-empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);font-family:'Space Mono',monospace;font-size:11px}
+
+    /* RECOMMENDATION POPUP */
+    .rec-overlay{position:fixed;inset:0;z-index:2200;background:rgba(6,8,15,.0);pointer-events:none;transition:background .3s}
+    .rec-overlay.open{background:rgba(6,8,15,.85);pointer-events:all}
+    .rec-sheet{position:fixed;bottom:0;left:0;right:0;z-index:2201;background:var(--panel2);border-top:2px solid var(--neon);max-height:88vh;overflow-y:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);padding:10px 16px 30px}
+    .rec-overlay.open .rec-sheet{transform:translateY(0)}
+    .rec-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+    .rec-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--paper)}
+    .rec-title .acc{color:var(--neon)}
+    .rec-sub{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:2px}
+    .rec-close{width:34px;height:34px;background:rgba(0,212,255,.06);border:1px solid var(--border);color:var(--aged);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:2px}
+    .rec-close:hover{border-color:var(--neon);color:var(--neon)}
+    .rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+    .rec-card{background:var(--panel);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:all .2s;position:relative}
+    .rec-card:hover{border-color:var(--neon);transform:translateY(-3px)}
+    .rec-card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+    .rec-card-body{padding:8px 9px 10px}
+    .rec-card-title{font-size:12px;font-weight:600;color:var(--paper);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
+    .rec-card-meta{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);margin-top:5px;letter-spacing:.5px}
+    .rec-card-score{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.75);color:var(--neon);font-family:'Space Mono',monospace;font-size:9px;padding:2px 6px;border-radius:2px}
+    .rec-loading{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);font-family:'Space Mono',monospace;font-size:11px}
+    .rec-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+    .rec-chip{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;padding:4px 10px;background:rgba(0,212,255,.06);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;border-radius:2px}
+    .rec-chip:hover{border-color:var(--neon);color:var(--neon)}
+
+    /* SHARE LINK BOX inside detail */
+    .det-share-link{display:flex;gap:8px;margin-top:12px;align-items:stretch}
+    .det-share-link-input{flex:1;background:var(--ink);border:1px solid var(--border);color:var(--aged);font-family:'Space Mono',monospace;font-size:10px;padding:8px 10px;outline:none;border-radius:2px;min-width:0}
+    .det-share-link-copy{background:var(--neon);border:none;color:var(--ink);font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;padding:0 14px;cursor:pointer;border-radius:2px;flex-shrink:0}
+    .det-share-link-copy:hover{background:#33ddff}
+
     /* NOTIF BANNER */
     .notif-banner{position:fixed;top:64px;left:0;right:0;z-index:990;background:rgba(0,212,255,.1);border-bottom:1px solid var(--neon);padding:10px 20px;display:none;align-items:center;gap:10px;backdrop-filter:blur(10px)}
     .notif-banner.show{display:flex}
@@ -425,6 +469,13 @@
       </div>
       <span class="section-sub"><span class="live-dot"></span> Live · MAL &amp; AniList APIs</span>
     </div>
+    <div class="anicade-search">
+      <i class="fas fa-search anicade-search-icon"></i>
+      <input class="anicade-search-input" id="animeSearchInput" type="text" placeholder="Search anime news &amp; titles… (e.g. Solo Leveling)" autocomplete="off" aria-label="Search anime"/>
+      <button class="anicade-search-clear" id="animeSearchClear" aria-label="Clear search"><i class="fas fa-times"></i></button>
+      <button class="anicade-search-btn" id="animeSearchBtn" aria-label="Search"><i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="search-results" id="searchResults" style="display:none"></div>
     <div class="news-grid" id="newsGrid">
       <div class="news-card"><div class="skel skel-news"></div><div class="news-body"><div class="skel" style="height:11px;width:55%;margin-bottom:7px"></div><div class="skel" style="height:18px;margin-bottom:5px"></div><div class="skel" style="height:11px;width:75%"></div></div></div>
       <div class="news-card"><div class="skel skel-news"></div><div class="news-body"><div class="skel" style="height:11px;width:55%;margin-bottom:7px"></div><div class="skel" style="height:18px;margin-bottom:5px"></div><div class="skel" style="height:11px;width:75%"></div></div></div>
@@ -630,6 +681,21 @@
   </footer>
 
 
+  <!-- RECOMMENDATION POPUP -->
+  <div class="rec-overlay" id="recOverlay">
+    <div class="rec-sheet" id="recSheet">
+      <div class="rec-head">
+        <div>
+          <div class="rec-title">RECOMMENDED <span class="acc">FOR YOU</span></div>
+          <div class="rec-sub" id="recSub">Based on what you searched</div>
+        </div>
+        <button class="rec-close" id="recClose" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="rec-chips" id="recChips"></div>
+      <div class="rec-grid" id="recGrid"></div>
+    </div>
+  </div>
+
   <!-- DETAIL OVERLAY -->
   <div class="det-overlay" id="detOverlay">
     <div class="det-sheet" id="detSheet">
@@ -707,8 +773,16 @@
       ${(a.genres||[]).length?`<div class="det-genres">${a.genres.map(g=>`<div class="det-genre">${escH(g)}</div>`).join('')}</div>`:''}
       <div class="det-syn-lbl">Synopsis</div>
       <div class="det-syn">${escH(desc)}</div>
-      ${a.id?`<a href="https://anilist.co/anime/${a.id}" target="_blank" class="det-src-btn"><i class="fas fa-external-link-alt"></i> VIEW ON ANILIST</a>`:''}
+      <div class="det-news-share">
+        <div class="det-share-chip" onclick="doShareAnime('${k}')"><i class="fas fa-share-alt"></i> Share</div>
+        <div class="det-share-chip" onclick="doShareAnimeWA('${k}')"><i class="fab fa-whatsapp" style="color:#25d366"></i> WA</div>
+        <div class="det-share-chip" onclick="doShareAnimeTG('${k}')"><i class="fab fa-telegram" style="color:#229ed9"></i> TG</div>
+      </div>
+      ${a.id?`<div class="det-share-link"><input class="det-share-link-input" id="animeShareLink" value="${buildAnimeShareUrl({id:a.id})}" readonly onclick="this.select()"/><button class="det-share-link-copy" onclick="copyShareLink('animeShareLink')">COPY</button></div>`:''}
+      ${a.id?`<a href="https://anilist.co/anime/${a.id}" target="_blank" class="det-src-btn" style="margin-top:14px"><i class="fas fa-external-link-alt"></i> VIEW ON ANILIST</a>`:''}
     `);
+    // Update OG meta so this URL previews the anime when shared
+    if(a.id) updateOGForAnime({id:a.id,title,desc,cover:a.cover,score});
   }
 
   function openNewsDetail(k){
@@ -728,17 +802,55 @@
       <div class="det-syn">${escH(desc)}</div>
       <div class="det-news-share">
         <div class="det-share-chip" onclick="doShareNews('${uid}','${escH(d.title||'')}')"><i class="fas fa-share-alt"></i> Share</div>
-        <div class="det-share-chip" onclick="doShareWA('${escH(d.title||'')}')"><i class="fab fa-whatsapp" style="color:#25d366"></i> WA</div>
-        <div class="det-share-chip" onclick="doShareTG('${escH(d.title||'')}')"><i class="fab fa-telegram" style="color:#229ed9"></i> TG</div>
+        <div class="det-share-chip" onclick="doShareNewsWA('${uid}','${escH(d.title||'')}')"><i class="fab fa-whatsapp" style="color:#25d366"></i> WA</div>
+        <div class="det-share-chip" onclick="doShareNewsTG('${uid}','${escH(d.title||'')}')"><i class="fab fa-telegram" style="color:#229ed9"></i> TG</div>
       </div>
+      <div class="det-share-link"><input class="det-share-link-input" id="newsShareLink" value="${buildNewsShareUrl(d)}" readonly onclick="this.select()"/><button class="det-share-link-copy" onclick="copyShareLink('newsShareLink')">COPY LINK</button></div>
       ${d.id?`<a href="https://anilist.co/anime/${d.id}" target="_blank" class="det-src-btn" style="margin-top:14px"><i class="fas fa-external-link-alt"></i> VIEW SOURCE ON ANILIST</a>`:''}
     `);
+    // Stash the current news item so share functions can build its deep link
+    window._CURRENT_NEWS = d;
+    if(d.id) updateOGForAnime({id:d.id,title:d.title,desc:d.desc,cover:d.img});
+    else updateOGForNews(d);
   }
 
   function doShareNews(uid,title){
-    const url=location.href;
+    const d=window._CURRENT_NEWS||{};
+    const url=buildNewsShareUrl(d);
     if(navigator.share){navigator.share({title:title+' — ANICADE',url}).catch(()=>{});}
     else{navigator.clipboard?.writeText(url);showToast('Link copied!','success');}
+  }
+  function doShareNewsWA(uid,title){
+    const d=window._CURRENT_NEWS||{};
+    const url=buildNewsShareUrl(d);
+    window.open(`https://wa.me/?text=${encodeURIComponent(title+' — ANICADE '+url)}`,'_blank');
+  }
+  function doShareNewsTG(uid,title){
+    const d=window._CURRENT_NEWS||{};
+    const url=buildNewsShareUrl(d);
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,'_blank');
+  }
+  function doShareAnime(k){
+    const a=unstash(k);
+    const title=a.english||a.romaji||'Unknown';
+    const url=buildAnimeShareUrl(a);
+    if(navigator.share){navigator.share({title:title+' — ANICADE',url}).catch(()=>{});}
+    else{navigator.clipboard?.writeText(url);showToast('Link copied!','success');}
+  }
+  function doShareAnimeWA(k){
+    const a=unstash(k);const title=a.english||a.romaji||'Unknown';
+    const url=buildAnimeShareUrl(a);
+    window.open(`https://wa.me/?text=${encodeURIComponent(title+' — ANICADE '+url)}`,'_blank');
+  }
+  function doShareAnimeTG(k){
+    const a=unstash(k);const title=a.english||a.romaji||'Unknown';
+    const url=buildAnimeShareUrl(a);
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,'_blank');
+  }
+  function copyShareLink(inputId){
+    const el=document.getElementById(inputId);
+    if(!el)return;
+    navigator.clipboard?.writeText(el.value).then(()=>showToast('Link copied!','success')).catch(()=>{el.select();document.execCommand('copy');showToast('Link copied!','success');});
   }
   function doShareWA(title){window.open(`https://wa.me/?text=${encodeURIComponent(title+' — ANICADE '+location.href)}`,'_blank');}
   function doShareTG(title){window.open(`https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${encodeURIComponent(title)}`,'_blank');}
@@ -1087,17 +1199,11 @@
         .slice(0,12);
       if(!all.length)throw new Error('empty');
       grid.innerHTML=all.map(buildNewsCard).join('');
-      // Notify if permission granted
+      // Stash the full sorted news list so search/recommendations/deep-linking can use it
+      window._ANICADE_NEWS = all;
+      // Notify if permission granted — but ONLY about genuinely NEW drops
       if(Notification.permission==='granted' && all.length > 0){
-        const latest = all[0];
-        // Only notify if this is a new load (not auto-refresh)
-        if(!_ncId || _ncId===0){
-          new Notification('🚀 ANICADE News Updated',{
-            body: `${all.length} fresh updates loaded. Latest: ${latest.title?.substring(0,50)}...`,
-            icon:'https://i.imgur.com/qgZhkhV.jpeg',
-            tag:'anicade-news'
-          });
-        }
+        notifyNewDrops(all);
       }
     }catch(e){
       try{const f=await loadNewsAniList();if(f.length){grid.innerHTML=f.slice(0,9).map(buildNewsCard).join('');return;}}catch(e2){}
@@ -1106,7 +1212,47 @@
     _ncId++;
   }
   // Auto-refresh news every 5 minutes
-  setInterval(()=>{_ncId=0;loadNews();},5*60*1000);
+  setInterval(()=>{loadNews();},5*60*1000);
+
+  // ─── NEW-DROP NOTIFICATION ENGINE ───
+  // Only fires a notification for anime updates that are NEWER than the last
+  // update we already told the user about. This stops the site from showing
+  // the same anime over and over and instead surfaces genuinely new drops.
+  function notifyNewDrops(all){
+    const lastKey='anicade_last_notified_ts';
+    const seenKey='anicade_notified_titles';
+    const lastTs=parseInt(localStorage.getItem(lastKey)||'0',10);
+    let seenTitles=[];
+    try{seenTitles=JSON.parse(localStorage.getItem(seenKey)||'[]');}catch(e){seenTitles=[];}
+    const seenSet=new Set(seenTitles);
+    // Find items newer than lastTs that we haven't already notified about.
+    const fresh=all.filter(it=>{
+      const ts=it.date?new Date(it.date).getTime():0;
+      const key=(it.title||'').toLowerCase().slice(0,60);
+      return ts>lastTs && !seenSet.has(key);
+    });
+    if(!fresh.length) return;
+    // Remember what we notified so we never repeat (cap the set size).
+    fresh.forEach(it=>seenSet.add((it.title||'').toLowerCase().slice(0,60)));
+    localStorage.setItem(seenKey,JSON.stringify([...seenSet].slice(-80)));
+    const newest=Math.max(...all.map(it=>it.date?new Date(it.date).getTime():0));
+    if(newest>lastTs) localStorage.setItem(lastKey,String(newest));
+    // Build a single, informative notification about the newest drop.
+    const top=fresh[0];
+    const extra=fresh.length>1?` (+${fresh.length-1} more new drop${fresh.length>2?'s':''})`:'';
+    try{
+      const n=new Notification('🔔 New Anime Drop — ANICADE',{
+        body:`${(top.title||'New update').substring(0,70)}${extra}`,
+        icon:top.image||'https://i.imgur.com/qgZhkhV.jpeg',
+        badge:'https://i.imgur.com/qgZhkhV.jpeg',
+        tag:'anicade-new-drop-'+(top.id||Date.now()),
+        data:{ animeId: top.id||null, share: buildAnimeShareUrl(top) }
+      });
+      n.onclick=function(){ window.focus(); this.close();
+        if(top.id){ openSharedAnime(top.id); } else { document.getElementById('news').scrollIntoView({behavior:'smooth'}); }
+      };
+    }catch(e){}
+  }
 
   // ─── NOTIFICATIONS ───
   function showNotifBanner(){
@@ -1173,6 +1319,351 @@
   });
 
   // ─── INIT ───
+
+  // ─────────────────────────────────────────────────────────────────────────
+  //  SHAREABLE LINKS + LINK PREVIEW (Open Graph) ENGINE
+  // ─────────────────────────────────────────────────────────────────────────
+  // Every anime / news update can now produce its own deep link.
+  //   - Anime (AniList id):  index.html?anime=ID
+  //   - News update:         index.html?news=<base64url>  (title+img+desc+source)
+  // When the page loads with one of these params it auto-opens the right card,
+  // and the <meta> OG tags are rewritten so link previews show the anime info.
+  // ─────────────────────────────────────────────────────────────────────────
+
+  function basePath(file){
+    // Works on GitHub Pages (https://tresforwrld.github.io/-Anime-Wrld-Wars-ANICADE/)
+    // and on any local/preview host. `file` defaults to index.html.
+    return location.origin + location.pathname.replace(/[^\/]*$/, '') + (file||'index.html');
+  }
+  function baseOrigin(){ return basePath('index.html'); }
+  function shareOrigin(){ return basePath('share.html'); }
+
+  // Anime links go to share.html — a lightweight, crawler-friendly preview
+  // page that fills the OG/Twitter meta tags from the AniList API and then
+  // redirects the real user to index.html?anime=ID (where the detail overlay
+  // opens). Crawlers that don't run JS still see a clean dedicated preview.
+  function buildAnimeShareUrl(item){
+    if(!item||!item.id) return baseOrigin();
+    return shareOrigin() + '?anime=' + encodeURIComponent(item.id);
+  }
+
+  function buildNewsShareUrl(d){
+    if(!d) return baseOrigin();
+    if(d.id) return shareOrigin() + '?anime=' + encodeURIComponent(d.id);
+    // Encode the news payload so the deep link is self-contained
+    try{
+      const payload={
+        t:d.title||'Anime Update',
+        d:(d.desc||'').replace(/<[^>]+>/g,'').trim().slice(0,300),
+        i:d.img||'',
+        s:d.source||'ANICADE',
+        e:d.ep||null,
+        dt:d.date||''
+      };
+      const b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      return shareOrigin()+'?news='+b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    }catch(e){ return baseOrigin(); }
+  }
+
+  // Rewrite Open Graph / Twitter meta tags so a shared link previews the
+  // actual anime instead of the generic site card.
+  function setMeta(attr,val,content){
+    let el=document.querySelector(`meta[${attr}="${val}"]`);
+    if(!el){
+      el=document.createElement('meta');
+      el.setAttribute(attr,val);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content',content);
+  }
+  function updateOGForAnime(o){
+    if(!o||!o.id) return;
+    const title=(o.title||'Anime on ANICADE')+' \u2014 ANICADE';
+    const desc=(o.desc||'').replace(/<[^>]+>/g,'').trim().slice(0,160)||'Latest anime news, info & updates on ANICADE.';
+    const img=o.cover||o.image||'https://i.imgur.com/qgZhkhV.jpeg';
+    const url=buildAnimeShareUrl({id:o.id});
+    document.title=title;
+    setMeta('property','og:title',title);
+    setMeta('property','og:description',desc);
+    setMeta('property','og:image',img);
+    setMeta('property','og:url',url);
+    setMeta('property','og:type','article');
+    setMeta('name','twitter:title',title);
+    setMeta('name','twitter:description',desc);
+    setMeta('name','twitter:image',img);
+    setMeta('name','description',desc);
+  }
+  function updateOGForNews(d){
+    if(!d) return;
+    const title=(d.title||'Anime Update')+' \u2014 ANICADE';
+    const desc=(d.desc||'').replace(/<[^>]+>/g,'').trim().slice(0,160)||'Latest anime news & updates on ANICADE.';
+    const img=d.img||'https://i.imgur.com/qgZhkhV.jpeg';
+    const url=buildNewsShareUrl(d);
+    document.title=title;
+    setMeta('property','og:title',title);
+    setMeta('property','og:description',desc);
+    setMeta('property','og:image',img);
+    setMeta('property','og:url',url);
+    setMeta('property','og:type','article');
+    setMeta('name','twitter:title',title);
+    setMeta('name','twitter:description',desc);
+    setMeta('name','twitter:image',img);
+    setMeta('name','description',desc);
+  }
+
+  // Open an anime by its AniList id (used by notifications + deep links)
+  async function openSharedAnime(id){
+    if(!id) return;
+    openDet('<div class="rec-loading"><i class="fas fa-spinner fa-spin" style="display:block;font-size:28px;margin-bottom:12px;color:var(--neon)"></i>Loading anime\u2026</div>');
+    const q=`query{Media(id:${parseInt(id,10)},type:ANIME){id title{english romaji}coverImage{extraLarge large medium}description(asHtml:false)averageScore format genres episodes status season seasonYear nextAiringEpisode{episode airingAt}}}`;
+    try{
+      const data=await anilistQuery(q);
+      const a=data&&data.Media;
+      if(!a) throw new Error('not found');
+      const k=stash({id:a.id,english:a.title?.english,romaji:a.title?.romaji,cover:a.coverImage?.extraLarge||a.coverImage?.large,score:a.averageScore,format:a.format,genres:a.genres||[],episodes:a.episodes,description:a.description||'',ep:a.nextAiringEpisode?.episode,status:a.status,season:a.season,year:a.seasonYear});
+      openAnimeDetail(k);
+    }catch(e){
+      openDet('<div class="rec-loading"><i class="fas fa-wifi-slash" style="display:block;font-size:28px;margin-bottom:12px;color:var(--border)"></i>Could not load this anime. It may have been removed.</div>');
+    }
+  }
+
+  // Open a news update from an encoded deep-link payload
+  function openSharedNews(payloadB64){
+    try{
+      const b64=payloadB64.replace(/-/g,'+').replace(/_/g,'/');
+      const payload=JSON.parse(decodeURIComponent(escape(atob(b64))));
+      const k=stash({title:payload.t,desc:payload.d,img:payload.i,source:payload.s,ep:payload.e,date:payload.dt,id:null,genres:[]});
+      openNewsDetail(k);
+    }catch(e){
+      showToast('This shared link could not be opened.','warning');
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  //  SEARCH + POP-UP RECOMMENDATIONS
+  // ─────────────────────────────────────────────────────────────────────────
+  // A single AniList helper used by both the search box and the
+  // recommendation engine.
+  // Resilient AniList GraphQL fetch with 429 rate-limit backoff + retry.
+  async function anilistQuery(query,variables){
+    for(let attempt=0;attempt<4;attempt++){
+      try{
+        const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables:variables||{}})});
+        if(r.status===429){ await new Promise(rs=>setTimeout(rs,900*(attempt+1))); continue; }
+        const d=await r.json();
+        return d.data||null;
+      }catch(e){ if(attempt<3) await new Promise(rs=>setTimeout(rs,500)); else return null; }
+    }
+    return null;
+  }
+
+  async function anilistSearch(query,perPage=12){
+    const q=`query($q:String){Page(perPage:${perPage}){media(type:ANIME,search:$q,sort:SEARCH_MATCH){id title{english romaji}coverImage{extraLarge large medium}averageScore format episodes genres description(asHtml:false) status season seasonYear nextAiringEpisode{episode airingAt}}}}`;
+    const data=await anilistQuery(q,{q:query});
+    return (data&&data.Page&&data.Page.media)||[];
+  }
+
+  // Recommendations based on a title: fetch the title, then pull similar anime
+  // via AniList's recommendations + shared-genre trending fallback.
+  async function anilistRecommendations(title,perPage=12){
+    const base=await anilistSearch(title,1);
+    if(!base.length) return [];
+    const seed=base[0];
+    const recs=[];
+    // 1) Official AniList recommendations for the seed
+    try{
+      const q=`query{Media(id:${seed.id},type:ANIME){recommendations(sort:RATING_DESC,perPage:${perPage}){nodes{mediaRecommendation{id title{english romaji}coverImage{extraLarge large medium}averageScore format episodes genres description(asHtml:false) status season seasonYear nextAiringEpisode{episode airingAt}}}}}}`;
+      const data=await anilistQuery(q);
+      const nodes=(data&&data.Media&&data.Media.recommendations&&data.Media.recommendations.nodes)||[];
+      nodes.forEach(n=>{ if(n.mediaRecommendation) recs.push(n.mediaRecommendation); });
+    }catch(e){}
+    // 2) Fallback: same-genre trending (fills the grid if recommendations are sparse)
+    if(recs.length<perPage && seed.genres&&seed.genres.length){
+      try{
+        const g=seed.genres[0];
+        const q=`query{Page(perPage:${perPage}){media(type:ANIME,genre:${JSON.stringify(g)},sort:TRENDING_DESC,status_in:[RELEASING,FINISHED]){id title{english romaji}coverImage{extraLarge large medium}averageScore format episodes genres description(asHtml:false) status season seasonYear nextAiringEpisode{episode airingAt}}}}`;
+        const data=await anilistQuery(q);
+        const items=(data&&data.Page&&data.Page.media)||[];
+        const have=new Set(recs.map(x=>x.id)); have.add(seed.id);
+        items.forEach(it=>{ if(!have.has(it.id)){ recs.push(it); have.add(it.id); } });
+      }catch(e){}
+    }
+    // De-dupe + cap
+    const seen=new Set();const out=[];
+    for(const r of recs){ if(r&&!seen.has(r.id)){ seen.add(r.id); out.push(r); } if(out.length>=perPage) break; }
+    return out;
+  }
+
+  // Local news search (filters the in-memory news list by title/excerpt)
+  function searchLocalNews(query){
+    const q=query.toLowerCase();
+    return (window._ANICADE_NEWS||[]).filter(it=>{
+      const t=(it.title||'').toLowerCase();
+      const e=(it.excerpt||'').toLowerCase();
+      return t.includes(q)||e.includes(q);
+    });
+  }
+
+  function buildSearchResultCard(a){
+    const title=a.title?.english||a.title?.romaji||'Unknown';
+    const cover=a.coverImage?.extraLarge||a.coverImage?.large||a.coverImage?.medium||'';
+    const score=a.averageScore?(a.averageScore/10).toFixed(1):null;
+    const genres=(a.genres||[]).slice(0,2).join(' \u00b7 ');
+    const k=stash({id:a.id,english:a.title?.english,romaji:a.title?.romaji,cover,score:a.averageScore,format:a.format,genres:a.genres||[],episodes:a.episodes,description:a.description||'',ep:a.nextAiringEpisode?.episode,status:a.status,season:a.season,year:a.seasonYear});
+    return `<div class="anime-card" style="width:100%;flex-shrink:1;animation:fadeUp .4s ease both" onclick="openAnimeDetail('${k}')" role="button" tabindex="0">
+      <div class="anime-card-frame">
+        <img class="anime-cover" src="${cover}" alt="${escH(title)}" loading="lazy" onerror="this.src='https://placehold.co/300x400/0d1120/00d4ff?text=NO+IMG'"/>
+        ${score?`<div class="anime-score"><i class="fas fa-star" style="font-size:8px"></i> ${score}</div>`:''}
+        ${a.format?`<div class="anime-format">${a.format}</div>`:''}
+        <div class="anime-overlay"><div class="anime-name">${escH(title)}</div><div class="anime-meta">${escH(genres)}</div></div>
+      </div>
+    </div>`;
+  }
+
+  // ── Search execution ──
+  let _searchTimer=null, _lastSearchQ='';
+  async function runAnimeSearch(query){
+    const grid=document.getElementById('searchResults');
+    const newsGrid=document.getElementById('newsGrid');
+    query=(query||'').trim();
+    const clearBtn=document.getElementById('animeSearchClear');
+    clearBtn.classList.toggle('show', !!query);
+    if(!query){
+      grid.style.display='none'; grid.innerHTML='';
+      newsGrid.style.display='';
+      return;
+    }
+    // Track searches to power recommendations
+    trackSearch(query);
+    _lastSearchQ=query;
+    newsGrid.style.display='none';
+    grid.style.display='grid';
+    grid.innerHTML='<div class="search-empty"><i class="fas fa-spinner fa-spin" style="display:block;font-size:24px;margin-bottom:10px;color:var(--neon)"></i>Searching\u2026</div>';
+    // Local news matches first (instant), then AniList matches
+    const local=searchLocalNews(query);
+    const api=await anilistSearch(query,12);
+    let html='';
+    if(local.length){
+      html+=`<div style="grid-column:1/-1;font-family:'Space Mono',monospace;font-size:9px;color:var(--neon);letter-spacing:2px;margin-bottom:-4px">NEWS MATCHES (${local.length})</div>`;
+      html+=local.slice(0,6).map(buildNewsCard).join('');
+    }
+    if(api.length){
+      html+=`<div style="grid-column:1/-1;font-family:'Space Mono',monospace;font-size:9px;color:var(--neon);letter-spacing:2px;margin:10px 0 -4px">ANIME MATCHES (${api.length})</div>`;
+      html+=api.map(buildSearchResultCard).join('');
+    }
+    if(!html){
+      html='<div class="search-empty"><i class="fas fa-search" style="display:block;font-size:24px;margin-bottom:10px;color:var(--border)"></i>No results for "'+escH(query)+'"</div>';
+    } else if(api.length){
+      // After showing results, surface a recommendation popup based on the search
+      html+=`<div style="grid-column:1/-1;margin-top:14px"><button class="install-btn" style="width:100%;max-width:320px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:8px" onclick="showRecommendations('${escH(query)}')"><i class="fas fa-wand-magic-sparkles"></i> SHOW RECOMMENDATIONS FOR "${escH(query.substring(0,24))}"</button></div>`;
+    }
+    grid.innerHTML=html;
+    // Auto-surface a recommendation popup based on this search (once per session,
+    // run sequentially after results to avoid concurrent AniList rate-limit hits).
+    if(api.length && !sessionStorage.getItem('anicade_rec_shown_session')){
+      sessionStorage.setItem('anicade_rec_shown_session','1');
+      setTimeout(()=>showRecommendations(query),900);
+    }
+  }
+
+  function debounceSearch(){
+    clearTimeout(_searchTimer);
+    const v=document.getElementById('animeSearchInput').value;
+    if(v.trim()===_lastSearchQ) return;
+    _searchTimer=setTimeout(()=>runAnimeSearch(v),380);
+  }
+
+  // ── Search history + recommendation triggers ──
+  function trackSearch(q){
+    q=(q||'').trim(); if(q.length<2) return;
+    let history=[];
+    try{history=JSON.parse(localStorage.getItem('anicade_search_history')||'[]');}catch(e){history=[];}
+    history=[q].concat(history.filter(x=>x.toLowerCase()!==q.toLowerCase())).slice(0,12);
+    localStorage.setItem('anicade_search_history',JSON.stringify(history));
+    // Recommendations are surfaced by runAnimeSearch() itself (sequentially)
+    // to avoid concurrent AniList API rate-limit collisions.
+  }
+
+  // ── Recommendation popup ──
+  function closeRec(){
+    document.getElementById('recOverlay').classList.remove('open');
+    document.body.style.overflow='';
+  }
+  document.getElementById('recClose').addEventListener('click',closeRec);
+  document.getElementById('recOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('recOverlay'))closeRec();});
+
+  function buildRecCard(a){
+    const title=a.title?.english||a.title?.romaji||'Unknown';
+    const cover=a.coverImage?.extraLarge||a.coverImage?.large||a.coverImage?.medium||'';
+    const score=a.averageScore?(a.averageScore/10).toFixed(1):null;
+    const fmt=a.format||'';
+    const k=stash({id:a.id,english:a.title?.english,romaji:a.title?.romaji,cover,score:a.averageScore,format:fmt,genres:a.genres||[],episodes:a.episodes,description:a.description||'',ep:a.nextAiringEpisode?.episode,status:a.status,season:a.season,year:a.seasonYear});
+    return `<div class="rec-card" onclick="openAnimeDetail('${k}');closeRec()" role="button" tabindex="0">
+      ${score?`<div class="rec-card-score">\u2605 ${score}</div>`:''}
+      <img src="${cover}" alt="${escH(title)}" loading="lazy" onerror="this.src='https://placehold.co/200x300/0d1120/00d4ff?text=N/A'"/>
+      <div class="rec-card-body">
+        <div class="rec-card-title">${escH(title)}</div>
+        <div class="rec-card-meta">${escH(fmt)}${a.seasonYear?` \u00b7 ${a.seasonYear}`:''}</div>
+      </div>
+    </div>`;
+  }
+
+  async function showRecommendations(seedTitle){
+    const overlay=document.getElementById('recOverlay');
+    const grid=document.getElementById('recGrid');
+    const sub=document.getElementById('recSub');
+    const chips=document.getElementById('recChips');
+    overlay.classList.add('open'); document.body.style.overflow='hidden';
+    sub.textContent=seedTitle?('Because you searched "'+seedTitle+'"'):'Based on your recent searches';
+    // Recent search chips
+    let history=[];
+    try{history=JSON.parse(localStorage.getItem('anicade_search_history')||'[]');}catch(e){}
+    chips.innerHTML=history.slice(0,8).map(q=>`<div class="rec-chip" onclick="showRecommendations('${escH(q)}')">${escH(q)}</div>`).join('');
+    grid.innerHTML='<div class="rec-loading"><i class="fas fa-spinner fa-spin" style="display:block;font-size:28px;margin-bottom:12px;color:var(--neon)"></i>Finding similar anime\u2026</div>';
+    let recs=[];
+    if(seedTitle) recs=await anilistRecommendations(seedTitle,12);
+    if(!recs.length){
+      // Fallback: use the most recent search from history, else trending
+      const fallback=history.find(h=>h.toLowerCase()!==seedTitle?.toLowerCase())||history[0];
+      if(fallback) recs=await anilistRecommendations(fallback,12);
+    }
+    if(!recs.length){
+      // Final fallback: trending
+      try{
+        const q=`query{Page(perPage:12){media(type:ANIME,sort:TRENDING_DESC,status_in:[RELEASING,FINISHED]){id title{english romaji}coverImage{extraLarge large medium}averageScore format episodes genres description(asHtml:false) status season seasonYear nextAiringEpisode{episode airingAt}}}}`;
+        const data=await anilistQuery(q); recs=(data&&data.Page&&data.Page.media)||[];
+      }catch(e){}
+    }
+    if(recs.length){
+      grid.innerHTML=recs.map(buildRecCard).join('');
+      sub.textContent=seedTitle?(recs.length+' recommendations based on "'+seedTitle+'"'):(recs.length+' trending picks for you');
+    }else{
+      grid.innerHTML='<div class="rec-loading"><i class="fas fa-wifi-slash" style="display:block;font-size:28px;margin-bottom:12px;color:var(--border)"></i>Could not load recommendations right now.</div>';
+    }
+  }
+
+  // Wire up the search input
+  document.getElementById('animeSearchInput').addEventListener('input',debounceSearch);
+  document.getElementById('animeSearchInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ clearTimeout(_searchTimer); runAnimeSearch(e.target.value); } });
+  document.getElementById('animeSearchBtn').addEventListener('click',()=>{ clearTimeout(_searchTimer); runAnimeSearch(document.getElementById('animeSearchInput').value); });
+  document.getElementById('animeSearchClear').addEventListener('click',()=>{ const inp=document.getElementById('animeSearchInput'); inp.value=''; runAnimeSearch(''); inp.focus(); });
+
+  // ─────────────────────────────────────────────────────────────────────────
+  //  DEEP-LINK HANDLING (runs on load + on history change)
+  // ─────────────────────────────────────────────────────────────────────────
+  function handleDeepLink(){
+    const p=new URLSearchParams(location.search);
+    const animeId=p.get('anime');
+    const newsPayload=p.get('news');
+    const rec=p.get('rec');
+    if(animeId){ openSharedAnime(animeId); updateOGForAnime({id:animeId}); return true; }
+    if(newsPayload){ openSharedNews(newsPayload); return true; }
+    if(rec){ showRecommendations(decodeURIComponent(rec)); return true; }
+    return false;
+  }
+
+  // ── INIT ──
+  handleDeepLink();
   loadNews();
   loadTrending();
   loadSeasonal();

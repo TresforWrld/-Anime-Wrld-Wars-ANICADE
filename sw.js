@@ -1,7 +1,8 @@
-const CACHE_NAME = 'anicade-v2';
+const CACHE_NAME = 'anicade-v3';
 const STATIC_ASSETS = [
   './app.html',
   './index.html',
+  './share.html',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css',
   'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap'
 ];
